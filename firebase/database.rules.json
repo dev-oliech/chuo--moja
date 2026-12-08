@@ -1,0 +1,250 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "domains": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "admins": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "allow": {
+      ".read": false,
+      ".write": false
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && $uid === auth.uid",
+        ".validate": "newData.hasChildren(['name'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
+        },
+        "uni": {
+          ".validate": "newData.isString() && root.child('domains').child(newData.parent().child('domkey').val()).child('uni').val() === newData.val()"
+        },
+        "dom": {
+          ".validate": "newData.isString() && root.child('domains').child(newData.parent().child('domkey').val()).child('dom').val() === newData.val() && (auth.token.email.toLowerCase().endsWith('@' + newData.val()) || auth.token.email.toLowerCase().endsWith('.' + newData.val()))"
+        },
+        "domkey": {
+          ".validate": "newData.isString()"
+        },
+        "student": {
+          ".validate": "newData.val() === true && auth.token.email.toLowerCase().matches(/.*@(students?|stud|std|stu|learners?)[.].*/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "docs": {
+      "posts": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "lines": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "lectures": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "research": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "slots": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "endorse": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "qa": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "mentor": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "projects": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && data.child('by').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === (data.exists() ? data.child('by').val() : auth.uid)",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "resp": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && ($id.endsWith('__' + auth.uid) || (root.child('admins').child(auth.uid).val() === true && !newData.exists()))",
+          ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === auth.uid",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "verified": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$uid": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && (root.child('admins').child(auth.uid).val() === true || (!newData.exists() && $uid === auth.uid) || ($uid === auth.uid && newData.child('role').val() === 'student' && root.child('users').child(auth.uid).child('student').val() === true && newData.child('uni').val() === root.child('users').child(auth.uid).child('uni').val()))",
+          ".validate": "newData.hasChildren(['role', 'uni', 'ts']) && (newData.child('role').val() === 'student' || newData.child('role').val() === 'lecturer' || newData.child('role').val() === 'staff')",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      },
+      "claims": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && root.child('admins').child(auth.uid).val() === true",
+        ".indexOn": [
+          "ts",
+          "by"
+        ],
+        "$uid": {
+          ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && ($uid === auth.uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && ($uid === auth.uid || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "newData.hasChildren(['role', 'uni', 'proof', 'ts']) && (newData.child('role').val() === 'student' || newData.child('role').val() === 'lecturer' || newData.child('role').val() === 'staff') && newData.child('proof').isString() && newData.child('proof').val().length <= 400",
+          "$field": {
+            ".validate": "!newData.isString() || newData.val().length <= 2000"
+          }
+        }
+      }
+    },
+    "presence": {
+      ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+      "$room": {
+        "$peer": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && $room.matches(/^[a-z0-9_-]{1,48}$/) && $peer.beginsWith(auth.uid + '_')",
+          ".validate": "!newData.exists() || (newData.hasChildren(['by', 'ts']) && newData.child('by').val() === auth.uid)"
+        }
+      }
+    },
+    "chat": {
+      "$room": {
+        ".read": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true)",
+        ".indexOn": [
+          "ts"
+        ],
+        "$msg": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && $room.matches(/^[a-z0-9_-]{1,48}$/) && ((!data.exists() && newData.child('by').val() === auth.uid && newData.child('peer').val().beginsWith(auth.uid + '_')) || (data.exists() && !newData.exists() && data.child('ts').val() < now - 3600000))",
+          ".validate": "newData.hasChildren(['by', 'peer', 'topic', 'data', 'ts']) && newData.child('topic').val() === 'chat'",
+          "data": {
+            "$k": {
+              ".validate": "!newData.isString() || newData.val().length <= 800"
+            }
+          }
+        }
+      }
+    },
+    "signals": {
+      "$peer": {
+        ".read": "auth != null && $peer.beginsWith(auth.uid + '_')",
+        ".write": "auth != null && $peer.beginsWith(auth.uid + '_') && !newData.exists()",
+        "$msg": {
+          ".write": "auth != null && auth.token.email_verified === true && ((auth.token.email.toLowerCase().matches(/.*[.@]ac[.]ke$/) || auth.token.email.toLowerCase().matches(/.*[.@]strathmore[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]aku[.]edu$/) || auth.token.email.toLowerCase().matches(/.*[.@]cuea[.]edu$/)) || root.child('allow').child(auth.uid).val() === true) && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && $peer.beginsWith(auth.uid + '_')))",
+          ".validate": "newData.hasChildren(['from', 'room', 'by', 'data', 'ts'])"
+        }
+      }
+    }
+  }
+}

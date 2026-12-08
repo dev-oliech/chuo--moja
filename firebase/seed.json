@@ -1,0 +1,196 @@
+{
+  "domains": {
+    "uonbi,ac,ke": {
+      "dom": "uonbi.ac.ke",
+      "uni": "UoN"
+    },
+    "moi,ac,ke": {
+      "dom": "moi.ac.ke",
+      "uni": "Moi"
+    },
+    "ku,ac,ke": {
+      "dom": "ku.ac.ke",
+      "uni": "KU"
+    },
+    "egerton,ac,ke": {
+      "dom": "egerton.ac.ke",
+      "uni": "Egerton"
+    },
+    "jkuat,ac,ke": {
+      "dom": "jkuat.ac.ke",
+      "uni": "JKUAT"
+    },
+    "maseno,ac,ke": {
+      "dom": "maseno.ac.ke",
+      "uni": "Maseno"
+    },
+    "mmust,ac,ke": {
+      "dom": "mmust.ac.ke",
+      "uni": "MMUST"
+    },
+    "dkut,ac,ke": {
+      "dom": "dkut.ac.ke",
+      "uni": "DeKUT"
+    },
+    "chuka,ac,ke": {
+      "dom": "chuka.ac.ke",
+      "uni": "Chuka"
+    },
+    "tukenya,ac,ke": {
+      "dom": "tukenya.ac.ke",
+      "uni": "TUK"
+    },
+    "tum,ac,ke": {
+      "dom": "tum.ac.ke",
+      "uni": "TUM"
+    },
+    "pu,ac,ke": {
+      "dom": "pu.ac.ke",
+      "uni": "Pwani"
+    },
+    "kisiiuniversity,ac,ke": {
+      "dom": "kisiiuniversity.ac.ke",
+      "uni": "Kisii Uni"
+    },
+    "uoeld,ac,ke": {
+      "dom": "uoeld.ac.ke",
+      "uni": "UoEld"
+    },
+    "mmarau,ac,ke": {
+      "dom": "mmarau.ac.ke",
+      "uni": "Maasai Mara"
+    },
+    "jooust,ac,ke": {
+      "dom": "jooust.ac.ke",
+      "uni": "JOOUST"
+    },
+    "laikipia,ac,ke": {
+      "dom": "laikipia.ac.ke",
+      "uni": "Laikipia"
+    },
+    "seku,ac,ke": {
+      "dom": "seku.ac.ke",
+      "uni": "SEKU"
+    },
+    "must,ac,ke": {
+      "dom": "must.ac.ke",
+      "uni": "MUST"
+    },
+    "mmu,ac,ke": {
+      "dom": "mmu.ac.ke",
+      "uni": "MMU"
+    },
+    "kabianga,ac,ke": {
+      "dom": "kabianga.ac.ke",
+      "uni": "Kabianga"
+    },
+    "karatina,ac,ke": {
+      "dom": "karatina.ac.ke",
+      "uni": "Karatina"
+    },
+    "kibu,ac,ke": {
+      "dom": "kibu.ac.ke",
+      "uni": "Kibabii"
+    },
+    "rongovarsity,ac,ke": {
+      "dom": "rongovarsity.ac.ke",
+      "uni": "Rongo"
+    },
+    "cuk,ac,ke": {
+      "dom": "cuk.ac.ke",
+      "uni": "Co-op Uni"
+    },
+    "ttu,ac,ke": {
+      "dom": "ttu.ac.ke",
+      "uni": "TTU"
+    },
+    "mut,ac,ke": {
+      "dom": "mut.ac.ke",
+      "uni": "MUT"
+    },
+    "embuni,ac,ke": {
+      "dom": "embuni.ac.ke",
+      "uni": "Embu Uni"
+    },
+    "mksu,ac,ke": {
+      "dom": "mksu.ac.ke",
+      "uni": "Machakos Uni"
+    },
+    "kyu,ac,ke": {
+      "dom": "kyu.ac.ke",
+      "uni": "Kirinyaga Uni"
+    },
+    "garissauniversity,ac,ke": {
+      "dom": "garissauniversity.ac.ke",
+      "uni": "Garissa Uni"
+    },
+    "ueab,ac,ke": {
+      "dom": "ueab.ac.ke",
+      "uni": "Baraton"
+    },
+    "cuea,edu": {
+      "dom": "cuea.edu",
+      "uni": "CUEA"
+    },
+    "daystar,ac,ke": {
+      "dom": "daystar.ac.ke",
+      "uni": "Daystar"
+    },
+    "usiu,ac,ke": {
+      "dom": "usiu.ac.ke",
+      "uni": "USIU-A"
+    },
+    "anu,ac,ke": {
+      "dom": "anu.ac.ke",
+      "uni": "ANU"
+    },
+    "kemu,ac,ke": {
+      "dom": "kemu.ac.ke",
+      "uni": "KeMU"
+    },
+    "spu,ac,ke": {
+      "dom": "spu.ac.ke",
+      "uni": "St Paul's"
+    },
+    "strathmore,edu": {
+      "dom": "strathmore.edu",
+      "uni": "Strathmore"
+    },
+    "kabarak,ac,ke": {
+      "dom": "kabarak.ac.ke",
+      "uni": "Kabarak"
+    },
+    "mku,ac,ke": {
+      "dom": "mku.ac.ke",
+      "uni": "MKU"
+    },
+    "kcau,ac,ke": {
+      "dom": "kcau.ac.ke",
+      "uni": "KCA"
+    },
+    "aku,edu": {
+      "dom": "aku.edu",
+      "uni": "AKU"
+    },
+    "mua,ac,ke": {
+      "dom": "mua.ac.ke",
+      "uni": "MUA"
+    },
+    "tangaza,ac,ke": {
+      "dom": "tangaza.ac.ke",
+      "uni": "Tangaza"
+    },
+    "riarauniversity,ac,ke": {
+      "dom": "riarauniversity.ac.ke",
+      "uni": "Riara"
+    },
+    "gretsauniversity,ac,ke": {
+      "dom": "gretsauniversity.ac.ke",
+      "uni": "Gretsa"
+    },
+    "zetech,ac,ke": {
+      "dom": "zetech.ac.ke",
+      "uni": "Zetech"
+    }
+  }
+}
